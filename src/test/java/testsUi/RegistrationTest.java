@@ -10,7 +10,7 @@ import steps.UserStep;
 
 import static data.TestData.EMAIL;
 import static data.TestData.PASSWORD;
-import static javax.swing.Action.NAME;
+import static data.TestData.NAME;
 import static org.junit.Assert.assertEquals;
 
 public class RegistrationTest extends BaseUiTest {
@@ -36,6 +36,7 @@ public class RegistrationTest extends BaseUiTest {
     @DisplayName("Ошибка для некорректного пароля")
     @Description("Проверяет ошибку при пароле менее 6 символов")
     public void testInvalidPasswordError() {
+        String email = "user" + System.currentTimeMillis() + "@yandex.ru";
         mainPage.open();
         mainPage.clickPersonalAccountButton();
         registerPage.clickRegisterButton();
