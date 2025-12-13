@@ -72,6 +72,10 @@ public class ConstructorPage {
         String classes = fillings.getAttribute("class");
         return classes != null && classes.contains("tab_tab_type_current");
     }
+    private void waitTabActive(By tabLocator) {
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.attributeContains(tabLocator, "class", "tab_tab_type_current"));
+    }
 
     private void clickTab(By tabLocator) {
         WebElement tab = waitForElement(tabLocator);
@@ -81,6 +85,7 @@ public class ConstructorPage {
         } catch (Exception e) {
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tab);
         }
+        waitTabActive(tabLocator);
     }
 
     private WebElement waitForElement(By locator) {

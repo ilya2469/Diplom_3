@@ -5,6 +5,7 @@ import io.qameta.allure.junit4.DisplayName;
 import org.junit.Test;
 import org.openqa.selenium.WebElement;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 public class ConstructorTest extends BaseUiTest {
@@ -51,8 +52,9 @@ public class ConstructorTest extends BaseUiTest {
         WebElement fillingsTab = constructorPage.getFillingsTabElement();
         assertTrue("Вкладка 'Начинки' не видна", fillingsTab.isDisplayed());
         assertTrue("Вкладка 'Начинки' не кликабельна", fillingsTab.isEnabled());
-
         constructorPage.clickSaucesTab();
+        constructorPage.clickFillingsTab();
+        assertTrue("Вкладка 'Начинки' не активна", constructorPage.isFillingsTabActive());
 
 
     }
